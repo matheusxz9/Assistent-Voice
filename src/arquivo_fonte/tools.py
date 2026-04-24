@@ -1,0 +1,23 @@
+import subprocess
+import platform
+import os
+
+def abrir_programa(nome_executavel: str):
+    """
+    Abre um programa no computador.
+    Args:
+        nome_executavel: O nome do executável do programa (ex: 'firefox', 'nemo', 'code').
+    """
+    sistema = platform.system().lower()
+    try:
+        if sistema == "linux":
+            subprocess.Popen([nome_executavel], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return f"Ok, abrindo o {nome_executavel}."
+        else:
+            return "Sistema não suportado para esta ação."
+    except Exception as e:
+        return f"Não consegui abrir o programa. Erro: {e}"
+
+acoes_disponiveis = {
+    "abrir_programa": abrir_programa
+}

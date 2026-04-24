@@ -1,0 +1,21 @@
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Arquivos de áudio gerados
+*.mp3
+*.wav
+
+# Segredos e chaves de API
+*.env
+
+# Pastas de IDEs
+.vscode/
+.idea/
