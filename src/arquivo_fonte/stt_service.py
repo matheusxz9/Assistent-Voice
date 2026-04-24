@@ -1,5 +1,6 @@
 import os
 
+
 def _suprimir_stderr():
     devnull = os.open(os.devnull, os.O_WRONLY)
     old = os.dup(2)
@@ -7,24 +8,30 @@ def _suprimir_stderr():
     os.close(devnull)
     return old
 
+
 def _restaurar_stderr(old):
     os.dup2(old, 2)
     os.close(old)
 
+
 import speech_recognition as sr
 
+
 def ouvir_microfone():
-    old = _suprimir_stderr()
-    with sr.Microphone() as source:
-        _restaurar_stderr(old)
-        
     reconhecedor = sr.Recognizer()
     reconhecedor.pause_threshold = 2.0
     reconhecedor.phrase_threshold = 0.3
     reconhecedor.non_speaking_duration = 1.0
     reconhecedor.dynamic_energy_threshold = True
 
-    with sr.Microphone() as source:
+    
+    old = _suprimir_stderr()
+    try:
+        mic = sr.Microphone()
+    finally:
+        _restaurar_stderr(old)
+
+    with mic as source:
         reconhecedor.adjust_for_ambient_noise(source, duration=0.5)
         print("Ouvindo...")
 
